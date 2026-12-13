@@ -2,7 +2,7 @@
 Reads data/training_table.parquet (from scripts/build_dataset.py), runs
 walk-forward validation, prints fold metrics, and saves the final model."""
 import pandas as pd
-from quantagent.core.config import settings
+from quantagent.core.config import settings, validate_config
 from quantagent.core.logging import get_logger
 from quantagent.features.build import FEATURE_COLUMNS
 from quantagent.ml.train import train_walk_forward
@@ -14,6 +14,7 @@ TARGET_COL = "target_ret_1b"
 
 
 def main():
+    validate_config()
     cfg = settings()
     timeframe = cfg["timeframe"]
     table = pd.read_parquet("data/training_table.parquet")

@@ -3,12 +3,14 @@ Thin wrapper around agent/orchestrator.py -- see scripts/run_daily_agent.py
 (Day 6) for the fuller version with a saved plain-English report. Kept as a
 quick manual-run option with concise console output."""
 from quantagent.agent.orchestrator import run_daily_pipeline
+from quantagent.core.config import validate_config
 from quantagent.core.logging import get_logger
 
 log = get_logger("run_paper_day")
 
 
 def main():
+    validate_config()
     result = run_daily_pipeline()
 
     if result.halted:

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
 
-from ..core.config import settings
+from ..core.config import settings, validate_config
 from ..core.logging import get_logger
 from .daily_run import run_and_report
 from .schedule_config import CRON_BY_TIMEFRAME
@@ -34,6 +34,7 @@ def _run_job():
 
 
 def start():
+    validate_config()
     cfg = settings()
     timeframe = cfg["timeframe"]
     cron_kwargs = CRON_BY_TIMEFRAME.get(timeframe)

@@ -3,7 +3,7 @@ cost, or both? Tries top_k variations and a slower rebalance (score changes
 only trigger a trade every N days) on the SAME out-of-sample predictions
 used in run_backtest.py, so results are directly comparable."""
 import pandas as pd
-from quantagent.core.config import settings
+from quantagent.core.config import settings, validate_config
 from quantagent.core.logging import get_logger
 from quantagent.core.timeframes import periods_per_year as ppy
 from quantagent.features.build import FEATURE_COLUMNS
@@ -32,6 +32,7 @@ class SlowRebalanceStrategy(DailyRankStrategy):
 
 
 def main():
+    validate_config()
     cfg = settings()
     timeframe = cfg["timeframe"]
     table = pd.read_parquet("data/training_table.parquet")

@@ -1,6 +1,6 @@
 """Day 1 entry point: python scripts/backfill.py"""
 from sqlalchemy import select
-from quantagent.core.config import settings
+from quantagent.core.config import settings, validate_config
 from quantagent.core.db import init_db, session_scope
 from quantagent.core.models import Account
 from quantagent.core.logging import get_logger
@@ -12,6 +12,7 @@ log = get_logger("backfill")
 
 
 def main():
+    validate_config()
     cfg = settings()
     init_db()
     with session_scope() as s:

@@ -3,7 +3,7 @@ Collects out-of-sample (walk-forward) predictions, runs the daily-rank
 strategy through the backtest engine with fees + slippage, and prints
 strategy vs. buy-and-hold benchmark metrics."""
 import pandas as pd
-from quantagent.core.config import settings
+from quantagent.core.config import settings, validate_config
 from quantagent.core.logging import get_logger
 from quantagent.core.timeframes import periods_per_year as ppy
 from quantagent.features.build import FEATURE_COLUMNS
@@ -16,6 +16,7 @@ TARGET_COL = "target_ret_1b"
 
 
 def main():
+    validate_config()
     cfg = settings()
     timeframe = cfg["timeframe"]
     table = pd.read_parquet("data/training_table.parquet")

@@ -1,6 +1,6 @@
 """Day 2 entry point: python scripts/build_dataset.py
 Builds features + targets for the stored universe and writes a parquet file."""
-from quantagent.core.config import settings
+from quantagent.core.config import settings, validate_config
 from quantagent.core.db import engine
 from quantagent.core.logging import get_logger
 from quantagent.data.exchange import make_exchange
@@ -12,6 +12,7 @@ log = get_logger("build_dataset")
 
 
 def main():
+    validate_config()
     cfg = settings()
     ex = make_exchange(cfg["exchange"])
     symbols = build_universe(ex)

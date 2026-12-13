@@ -34,6 +34,16 @@ right now (see [Going live](#going-live-not-automatic)).
 - **`config/risk.yaml`** — starting paper capital, position/exposure caps,
   daily loss limit, kill switch, fee/slippage assumptions, strategy top-K.
 
+Both files are validated at startup (`core/config_schema.py`, a pydantic
+schema). Every script, the scheduler and the status API check them first and
+refuse to run if anything is wrong, listing every problem in both files:
+unknown keys (typos), missing keys, wrong types, unknown timeframes and
+out-of-range values. Percentages are fractions (`max_position_pct: 0.10`
+means 10%; `10` is rejected), `kill_switch` must be a real `true`/`false`
+(not a quoted string), and `top_k` cannot exceed `universe.top_n`.
+`scripts/reset_killswitch.py` skips the check so a broken config can never
+block clearing a tripped kill switch.
+
 `timeframe` supports `1m, 5m, 15m, 1h, 4h, 1d` — changing it is a one-line
 edit; every downstream calculation (feature windows, walk-forward splits,
 Sharpe/CAGR annualization, the scheduler's cron) adapts automatically. See

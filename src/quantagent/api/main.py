@@ -9,13 +9,24 @@ project with no auth layer.
 Run with:
     uvicorn quantagent.api.main:app --port 8000
 Then visit http://127.0.0.1:8000/docs for interactive API docs."""
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
+from ..core.config import validate_config
 from .routes import status
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    validate_config()  # Day 8: refuse to start on a bad config
+    yield
+
 
 app = FastAPI(
     title="quant-agent status API",
     version="0.1.0",
+    lifespan=lifespan,
     description=(
         "Read-only status endpoints. No endpoint here can place an order, "
         "change a risk limit, or reset the kill switch."
